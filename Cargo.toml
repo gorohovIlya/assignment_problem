@@ -3,4 +3,13 @@ name = "assignment_problem"
 version = "0.1.0"
 edition = "2024"
 
+[lib]
+name = "assignment_problem"
+crate-type = ["cdylib", "rlib"]
+
 [dependencies]
+grid = "1.0"
+pyo3 = "0.28"
+
+[features]
+extension-module = ["pyo3/extension-module"]
