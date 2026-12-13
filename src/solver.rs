@@ -9,7 +9,7 @@ pub fn row_reduction(grid: &mut Grid<f64>) {
                 min_val = grid[(i, j)];
             }
         }
-        if min_val.is_finite() && min_val > 0.0 {
+        if min_val.is_finite() && min_val.abs() > 1e-12 {
             for j in 0..grid.cols() {
                 grid[(i, j)] -= min_val;
             }
@@ -25,10 +25,12 @@ pub fn col_reduction(grid: &mut Grid<f64>) {
                 min_val = grid[(j, i)]
             }
         }
-        if min_val.is_finite() && min_val > 0.0 {
+        if min_val.is_finite() && min_val.abs() > 1e-12 {
             for j in 0..grid.rows() {
                 grid[(j, i)] -= min_val
             }
         }
     }
 }
+
+pub fn
