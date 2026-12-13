@@ -1,7 +1,7 @@
 use grid::Grid;
 use pyo3::prelude::*;
 
-#[pyclass(get_all)]
+#[pyclass(get_all, skip_from_py_object)]
 #[derive(Clone, Debug)]
 pub struct Step {
     pub number: usize,
@@ -22,19 +22,27 @@ impl Step {
         covered_cols: Vec<usize>,
         starred_zeros: Vec<(usize, usize)>,
         primed_zeros: Vec<(usize, usize)>,
-        title: String,
-        description: String,
+        title: impl Into<String>,
+        description: impl Into<String>,
     ) -> Self {
-        let matrix = grid.iter_rows().map(|row| row.copied().collect()).collect();
+        let mut matrix = Vec::with_capacity(grid.rows());
+        for r in 0..grid.rows() {
+            let mut row = Vec::with_capacity(grid.cols());
+            for c in 0..grid.cols() {
+                row.push(grid[(r, c)]);
+            }
+            matrix.push(row);
+        }
 
         Self {
             number,
             matrix,
             covered_rows,
+            covered_cols,
             starred_zeros,
             primed_zeros,
-            title,
-            description,
+            title: title.into(),
+            description: description.into(),
         }
     }
 }
