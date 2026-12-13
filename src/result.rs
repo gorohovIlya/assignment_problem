@@ -1,7 +1,7 @@
 use crate::step::Step;
 use pyo3::prelude::*;
 
-#[pyclass(get_all)]
+#[pyclass(get_all, skip_from_py_object)]
 #[derive(Clone, Debug)]
 pub struct AssignmentResult {
     pub total_cost: f64,
