@@ -14,3 +14,8 @@ classifiers = [
 
 [tool.maturin]
 features = ["extension-module"]
+
+[tool.uv.workspace]
+members = [
+    "python",
+]
