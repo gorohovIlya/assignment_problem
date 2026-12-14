@@ -76,6 +76,33 @@ class Ui_Step2Page(object):
         self.table_workers.setHorizontalHeaderItem(2, item)
         self.table_workers.horizontalHeader().setDefaultSectionSize(150)
         self.table_workers.verticalHeader().setDefaultSectionSize(40)
+        self.label_optimize = QtWidgets.QLabel(parent=Step2Page)
+        self.label_optimize.setGeometry(QtCore.QRect(100, 592, 180, 36))
+        font = QtGui.QFont()
+        font.setPointSize(14)
+        self.label_optimize.setFont(font)
+        self.label_optimize.setStyleSheet("color: rgb(0, 0, 0);")
+        self.label_optimize.setObjectName("label_optimize")
+        self.combo_optimize = QtWidgets.QComboBox(parent=Step2Page)
+        self.combo_optimize.setGeometry(QtCore.QRect(290, 590, 260, 40))
+        font = QtGui.QFont()
+        font.setPointSize(13)
+        self.combo_optimize.setFont(font)
+        self.combo_optimize.setStyleSheet("QComboBox {\n"
+"    background-color: rgb(255, 255, 255);\n"
+"    color: rgb(0, 0, 0);\n"
+"    border: 1px solid rgb(200, 160, 130);\n"
+"    padding: 4px;\n"
+"}\n"
+"QComboBox QAbstractItemView {\n"
+"    background-color: rgb(255, 255, 255);\n"
+"    color: rgb(0, 0, 0);\n"
+"    selection-background-color: rgb(255, 200, 181);\n"
+"    selection-color: rgb(0, 0, 0);\n"
+"}")
+        self.combo_optimize.setObjectName("combo_optimize")
+        self.combo_optimize.addItem("")
+        self.combo_optimize.addItem("")
         self.btn_back = QtWidgets.QPushButton(parent=Step2Page)
         self.btn_back.setGeometry(QtCore.QRect(60, 640, 255, 80))
         font = QtGui.QFont()
@@ -117,6 +144,9 @@ class Ui_Step2Page(object):
         Step2Page.setWindowTitle(_translate("Step2Page", "Второй шаг"))
         self.label_title.setText(_translate("Step2Page", "Второй шаг"))
         self.label_hint.setText(_translate("Step2Page", "Заполните таблицу эффективности работников"))
+        self.label_optimize.setText(_translate("Step2Page", "Оптимизация:"))
+        self.combo_optimize.setItemText(0, _translate("Step2Page", "Минимум"))
+        self.combo_optimize.setItemText(1, _translate("Step2Page", "Максимум"))
         item = self.table_workers.horizontalHeaderItem(0)
         item.setText(_translate("Step2Page", "1"))
         item = self.table_workers.horizontalHeaderItem(1)
