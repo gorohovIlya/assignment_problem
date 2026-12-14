@@ -86,6 +86,19 @@ class Ui_ResultPage(object):
         self.label_answer.setStyleSheet("color: rgb(0, 0, 0);")
         self.label_answer.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.label_answer.setObjectName("label_answer")
+        self.text_result = QtWidgets.QTextBrowser(parent=ResultPage)
+        self.text_result.setGeometry(QtCore.QRect(100, 480, 1000, 230))
+        font = QtGui.QFont()
+        font.setPointSize(13)
+        self.text_result.setFont(font)
+        self.text_result.setStyleSheet("QTextBrowser {\n"
+"    background-color: rgb(255, 255, 255);\n"
+"    color: rgb(0, 0, 0);\n"
+"    border: 1px solid rgb(200, 160, 130);\n"
+"    padding: 8px;\n"
+"}")
+        self.text_result.setReadOnly(True)
+        self.text_result.setObjectName("text_result")
         self.btn_home = QtWidgets.QPushButton(parent=ResultPage)
         self.btn_home.setGeometry(QtCore.QRect(100, 740, 260, 90))
         font = QtGui.QFont()
@@ -118,5 +131,6 @@ class Ui_ResultPage(object):
         item = self.table_data.horizontalHeaderItem(2)
         item.setText(_translate("ResultPage", "3"))
         self.label_answer.setText(_translate("ResultPage", "Ответ"))
+        self.text_result.setPlaceholderText(_translate("ResultPage", "Здесь будет показан результат решения"))
         self.btn_home.setText(_translate("ResultPage", "На главную"))
         self.btn_save.setText(_translate("ResultPage", "Сохранить в файл"))

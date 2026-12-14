@@ -164,6 +164,35 @@ QTableCornerButton::section {
     <set>Qt::AlignmentFlag::AlignCenter</set>
    </property>
   </widget>
+  <widget class="QTextBrowser" name="text_result">
+   <property name="geometry">
+    <rect>
+     <x>100</x>
+     <y>480</y>
+     <width>1000</width>
+     <height>230</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>13</pointsize>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QTextBrowser {
+	background-color: rgb(255, 255, 255);
+	color: rgb(0, 0, 0);
+	border: 1px solid rgb(200, 160, 130);
+	padding: 8px;
+}</string>
+   </property>
+   <property name="readOnly">
+    <bool>true</bool>
+   </property>
+   <property name="placeholderText">
+    <string>Здесь будет показан результат решения</string>
+   </property>
+  </widget>
   <widget class="QPushButton" name="btn_home">
    <property name="geometry">
     <rect>
